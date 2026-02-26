@@ -1,0 +1,44 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+
+<a href="{% url 'add_task' %}" class="btn btn-primary mb-3">Add Task</a>
+
+
+<div class="mb-3">
+    <a href="?sort=date">Sort by Due Date</a> |
+    <a href="?sort=completed">Sort by Completion</a>
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Due</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for task in tasks %}
+    <tr>
+        <td>{{ task.title }}</td>
+        <td>{{ task.description }}</td>
+        <td>{{ task.due_date }}</td>
+        <td>
+            {% if task.completed %}
+                ✅ Completed
+            {% else %}
+                ❌ Pending
+            {% endif %}
+        </td>
+        <td>
+            {% if not task.completed %}
+            <a href="{% url 'complete_task' task.pk %}" class="btn btn-success btn-sm">Complete</a>
+            {% endif %}
+            <a href="{% url 'delete_task' task.pk %}" class="btn btn-danger btn-sm">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
